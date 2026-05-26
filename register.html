@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - NutriCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-page">
+        <div class="form-container">
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>ФИО *</label>
+                    <input type="text" id="regFullname" placeholder="Иванова Анна Петровна">
+                    <div class="tooltip" style="display:none">📝 Только кириллица и пробелы</div>
+                    <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="tel" id="regPhone" placeholder="+7(999)-123-45-67">
+                    <div class="tooltip" style="display:none">📞 Формат: +7(XXX)-XXX-XX-XX</div>
+                    <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="regEmail" placeholder="ivanova@example.com">
+                    <div class="tooltip" style="display:none">✉️ Формат: name@domain.ru</div>
+                    <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label>Пароль *</label>
+                    <input type="password" id="regPassword" placeholder="Минимум 6 символов">
+                    <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label>Подтверждение пароля *</label>
+                    <input type="password" id="regConfirm" placeholder="Повторите пароль">
+                    <span class="error-message"></span>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">Зарегистрироваться</button>
+                <p class="form-footer">Уже есть аккаунт? <a href="login.html">Войдите</a></p>
+            </form>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

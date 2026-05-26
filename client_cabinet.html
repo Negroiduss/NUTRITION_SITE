@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет клиента - NutriCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="cabinet-header">
+        <div class="container">
+            <div class="logo">
+                <h1>NutriCare</h1>
+                <p>личный кабинет клиента</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">На сайт</a></li>
+                    <li><a href="questionnaire.html">Анкета</a></li>
+                    <li><a href="index.html" class="btn-login">Выйти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <div class="cabinet-container">
+        <div class="cabinet-sidebar">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <h3>Анна Иванова</h3>
+                <p>ivanova@example.com</p>
+                <p>+7(999)-123-45-67</p>
+            </div>
+            <div class="cabinet-menu">
+                <button class="menu-btn active" data-tab="recommendations">Мои рекомендации</button>
+                <button class="menu-btn" data-tab="appointments">Мои консультации</button>
+                <button class="menu-btn" data-tab="materials">Материалы</button>
+            </div>
+        </div>
+
+        <div class="cabinet-content">
+            <!-- Мои рекомендации -->
+            <div id="recommendations" class="cabinet-tab active-tab">
+                <h2>Персональные рекомендации</h2>
+                <div class="recommendation-card">
+                    <h3>📋 Рекомендации по питанию</h3>
+                    <ul>
+                        <li>Увеличить потребление белка до 1.8 г/кг веса</li>
+                        <li>Пить не менее 2 литров воды в день</li>
+                        <li>Ограничить простые углеводы (сладости, выпечку)</li>
+                        <li>Включить в рацион больше овощей и зелени</li>
+                    </ul>
+                </div>
+                <div class="recommendation-card">
+                    <h3>📊 Расчёт КБЖУ</h3>
+                    <p>Ваша норма калорий: <strong>1850 ккал/день</strong></p>
+                    <p>Белки: 120 г | Жиры: 50 г | Углеводы: 220 г</p>
+                </div>
+                <div class="recommendation-card">
+                    <h3>🍽️ Скачать рацион</h3>
+                    <a href="#" class="btn-secondary" style="display:inline-block; margin-right:10px">📄 Рацион на неделю (PDF)</a>
+                    <a href="#" class="btn-secondary">📄 Список покупок (PDF)</a>
+                </div>
+            </div>
+
+            <!-- Мои консультации -->
+            <div id="appointments" class="cabinet-tab">
+                <div class="tab-header">
+                    <h2>История запросов на консультацию</h2>
+                    <button class="btn-secondary" id="newAppointmentBtn">+ Новая консультация</button>
+                </div>
+                <table class="appointments-table">
+                    <thead>
+                        <tr><th>Дата</th><th>Время</th><th>Статус</th><th>Комментарий</th></tr>
+                    </thead>
+                    <tbody id="appointmentsList">
+                        <tr><td>15.05.2026</td><td>14:00</td><td><span class="status-approved">Подтверждено</span></td><td>Первая консультация</td></tr>
+                        <tr><td>22.05.2026</td><td>16:30</td><td><span class="status-pending">На рассмотрении</span></td><td>Уточнить план питания</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Материалы -->
+            <div id="materials" class="cabinet-tab">
+                <h2>Образовательные материалы</h2>
+                <div class="materials-grid">
+                    <div class="material-card"><h3>📘 Гайд: Основы нутрициологии</h3><a href="#">Скачать PDF</a></div>
+                    <div class="material-card"><h3>📗 Чек-лист: Здоровая тарелка</h3><a href="#">Скачать PDF</a></div>
+                    <div class="material-card"><h3>📙 Рецепты ПП-завтраков</h3><a href="#">Скачать PDF</a></div>
+                    <div class="material-card"><h3>📕 10 мифов о питании</h3><a href="#">Скачать PDF</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для новой консультации -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Запись на консультацию</h3>
+            <form id="appointmentForm">
+                <div class="form-group"><label>Дата *</label><input type="date" id="app_date" required></div>
+                <div class="form-group"><label>Время *</label><input type="time" id="app_time" required></div>
+                <div class="form-group"><label>Комментарий</label><textarea id="app_comment" rows="3" placeholder="Дополнительная информация..."></textarea></div>
+                <button type="submit" class="btn-primary" style="width:100%">Отправить запрос</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

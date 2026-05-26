@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель нутрициолога - NutriCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="cabinet-header">
+        <div class="container">
+            <div class="logo">
+                <h1>NutriCare</h1>
+                <p>панель нутрициолога</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">На сайт</a></li>
+                    <li><a href="index.html" class="btn-login">Выйти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <div class="cabinet-container">
+        <div class="cabinet-sidebar">
+            <div class="user-info">
+                <div class="user-avatar">👩‍⚕️</div>
+                <h3>Д-р Анна Петрова</h3>
+                <p>Нутрициолог</p>
+            </div>
+            <div class="cabinet-menu">
+                <button class="menu-btn active" data-tab="clients">Список клиентов</button>
+                <button class="menu-btn" data-tab="requests">Заявки</button>
+                <button class="menu-btn" data-tab="materials">Материалы</button>
+            </div>
+        </div>
+
+        <div class="cabinet-content">
+            <!-- Список клиентов -->
+            <div id="clients" class="cabinet-tab active-tab">
+                <h2>Список клиентов</h2>
+                <table class="clients-table">
+                    <thead>
+                        <tr><th>ФИО</th><th>Телефон</th><th>Email</th><th>Статус анкеты</th><th>Действие</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Анна Иванова</td><td>+7(999)-123-45-67</td><td>ivanova@mail.ru</td><td>Заполнена</td><td><button class="btn-small view-anketa" data-client="1">👁️ Просмотр анкеты</button></td></tr>
+                        <tr><td>Петр Сидоров</td><td>+7(999)-987-65-43</td><td>petr@mail.ru</td><td>Новая</td><td><button class="btn-small view-anketa" data-client="2">👁️ Просмотр анкеты</button></td></tr>
+                        <tr><td>Елена Морозова</td><td>+7(999)-555-33-22</td><td>elena@mail.ru</td><td>Заполнена</td><td><button class="btn-small view-anketa" data-client="3">👁️ Просмотр анкеты</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Заявки -->
+            <div id="requests" class="cabinet-tab">
+                <h2>Заявки на консультацию</h2>
+                <table class="requests-table">
+                    <thead>
+                        <tr><th>Клиент</th><th>Дата</th><th>Время</th><th>Статус</th><th>Действия</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Анна Иванова</td><td>22.05.2026</td><td>16:30</td><td><span class="status-pending">На рассмотрении</span></td>
+                            <td><button class="btn-small approve">✓ Подтвердить</button><button class="btn-small reject">✗ Отклонить</button><button class="btn-small reschedule">🔄 Перенести</button></td></tr>
+                        <tr><td>Петр Сидоров</td><td>25.05.2026</td><td>11:00</td><td><span class="status-pending">На рассмотрении</span></td>
+                            <td><button class="btn-small approve">✓ Подтвердить</button><button class="btn-small reject">✗ Отклонить</button><button class="btn-small reschedule">🔄 Перенести</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Материалы -->
+            <div id="materials" class="cabinet-tab">
+                <h2>Публикация материалов</h2>
+                <form id="materialForm">
+                    <div class="form-group"><label>Название *</label><input type="text" id="material_name" required placeholder="Например: Гайд по здоровому питанию"></div>
+                    <div class="form-group"><label>Тип *</label>
+                        <select id="material_type">
+                            <option value="статья">Статья</option>
+                            <option value="гайд">Гайд</option>
+                            <option value="чек-лист">Чек-лист</option>
+                            <option value="рацион">Рацион</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Файл (PDF)</label><input type="file" accept=".pdf"></div>
+                    <button type="submit" class="btn-primary">Опубликовать</button>
+                </form>
+                <h3 style="margin-top: 40px;">Опубликованные материалы</h3>
+                <div class="materials-grid">
+                    <div class="material-card"><h3>10 правил здорового питания</h3><span>Статья</span></div>
+                    <div class="material-card"><h3>Гайд по КБЖУ</h3><span>Гайд</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра анкеты -->
+    <div id="anketaModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="anketaContent"></div>
+            <button id="giveRecommendationBtn" class="btn-primary" style="margin-top: 20px; width:100%">📝 Выдать рекомендацию</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
